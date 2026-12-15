@@ -3,25 +3,21 @@
     You can adapt this file completely to your liking, but it should at least
     contain the root `toctree` directive.
 
-Titre du travail de maturité
-============================
+Création d'un agent de trading
+==============================
 
 ..  toctree::
     :maxdepth: 2
     :caption: Table des matières
 
     introduction.md
-    chapitre-01.md
-    chapitre-02.md
-    todo.rst
-
-..  toctree::
-    :maxdepth: 2
-    :caption: Tutoriel Sphinx
-
-    tutoriel-sphinx/index.rst
-
-
+    cahier-des-charges.md
+    agent.md
+    strategies.md
+    choix-technologiques.md
+    outils.md
+    usage-ia.md
+    bibliographie.md
 
 
 Indices and tables

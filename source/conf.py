@@ -38,7 +38,15 @@ extensions = [
     "myst_parser",
     'sphinx_copybutton',
     'sphinx_design',
+    'sphinxcontrib.bibtex',
 ]
+
+# Bibliographie (BibTeX) : sources dans references.bib, citées avec {cite:p}`cle`
+bibtex_bibfiles = ['references.bib']
+bibtex_default_style = 'plain'
+
+# Numérotation des figures (pour {numref})
+numfig = True
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -53,7 +61,8 @@ language = 'fr'
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This pattern also affects html_static_path and html_extra_path.
-exclude_patterns = []
+# Pages du modèle de l'école qui ne font pas partie du rapport (gardées pour référence)
+exclude_patterns = ['tutoriel-sphinx', 'chapitre-01.md', 'chapitre-02.md', 'introduction-alt.rst', 'figures/todo.rst']
 
 
 # -- Options for HTML output -------------------------------------------------
