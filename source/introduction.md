@@ -6,6 +6,12 @@ Wall-E Street est un agent d'intelligence artificielle qui pratique le *day trad
 
 Le projet a deux faces. La première est un robot qui tourne chaque soir, met ses données à jour et rend compte de ses décisions sur Telegram. La seconde est un laboratoire de test, qui rejoue plusieurs années de marché, bougie de 5 minutes par bougie de 5 minutes, pour mesurer si une stratégie ou une IA apporte réellement quelque chose.
 
+## Problématique
+
+> **Un modèle de langage exécuté en local peut-il améliorer, à risque égal, les décisions d'un robot de day trading sur des ETF du secteur de l'IA ?**
+
+Le chapitre {doc}`cahier-des-charges` explique cette question, et pourquoi elle remplace la problématique de départ (« faire mieux que le S&P 500 »).
+
 ## Intérêt du projet et solutions existantes
 
 Des robots de trading existent depuis longtemps : les plateformes grand public permettent d'automatiser des règles simples, et des études publiées décrivent des stratégies de day trading précises, comme la cassure de la première bougie de la séance {cite:p}`zarattini2023,zarattini2024`. Les modèles de langage ouvrent une possibilité nouvelle : leur confier une partie du jugement, par exemple la lecture d'un graphique ou le choix du moment.

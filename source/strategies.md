@@ -36,7 +36,7 @@ Ces chiffres montrent déjà un fait important : la stratégie de day trading é
 
 ## Ce qui reste à mesurer : le décideur IA
 
-Le test du décideur est décrit dans la section 44 du protocole, écrite avant tout appel à un vrai modèle. Il se fera en trois étapes, toutes lancées à la main.
+C'est ce test qui répondra à la problématique : l'IA améliore-t-elle, à risque égal, les décisions du robot ? Il est décrit dans la section 44 du protocole, écrite avant tout appel à un vrai modèle. Il se fera en trois étapes, toutes lancées à la main.
 
 1. **Essai de format** sur 50 signaux au plus de la période de développement : il vérifie seulement que les réponses du modèle sont lisibles (au moins 95 %) et mesure la durée d'un appel.
 2. **Test de fuite** : on montre au modèle 200 séances anonymisées et on lui demande de deviner l'année. S'il la trouve nettement plus souvent que le hasard, il « reconnaît » le passé et le test s'arrête.
