@@ -34,7 +34,7 @@ Le tableau suivant résume les tests menés jusqu'au 16 décembre 2026. Les rend
 
 Trois autres idées de day trading (retour vers le prix moyen du jour, élan de fin de séance, dérive de nuit) ont été testées au développement ; aucune n'a rempli les critères. Le décideur IA n'a pas encore été mesuré avec un vrai modèle.
 
-Ces chiffres montrent déjà un fait important : la stratégie de day trading étudiée ne gagne presque rien une fois les frais payés (facteur de profit de 1,01 sur huit ans). Le contrôle face au hasard va plus loin : sur 2016–2020, choisir le sens du trade (achat ou vente) à pile ou face donne à peu près le même résultat que la règle. La couleur de la première bougie n'apporte donc rien de démontré. Les deux seules stratégies retenues sont des stratégies de placement à long terme, qui investissent une petite part du capital ; elles limitent bien la baisse, mais rapportent peu.
+Ces chiffres montrent déjà un fait important : la stratégie de day trading étudiée ne gagne presque rien une fois les frais payés (facteur de profit de 1,01 sur huit ans). Le contrôle face au hasard va plus loin : sur 2016–2020, choisir le sens du trade (achat ou vente) à pile ou face donne à peu près le même résultat que la règle. La couleur de la première bougie n'apporte donc rien de démontré. Ce n'est pas propre à ce projet : la même règle, refaite par d'autres, ne gagne rien une fois les frais payés {cite:p}`krueger2026`, et presque tous les particuliers qui font du day trading perdent de l'argent {cite:p}`chague2020,barber2014`. Les deux seules stratégies retenues sont des stratégies de placement à long terme, qui investissent une petite part du capital ; elles limitent bien la baisse, mais rapportent peu.
 
 ## Ce qui reste à mesurer : le décideur IA
 
