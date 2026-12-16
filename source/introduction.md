@@ -22,6 +22,23 @@ L'intérêt de ce travail ne réside pas dans la promesse de gains. Il tient à 
 
 Le projet est écrit en Python. Il utilise la bibliothèque `ib_async` pour communiquer avec Interactive Brokers {cite:p}`ibasync`, pandas pour les calculs sur les données {cite:p}`mckinney2010`, Matplotlib pour les graphiques {cite:p}`hunter2007` et SQLite pour conserver les données sur le disque. Les messages passent par l'API des robots Telegram {cite:p}`telegrambotapi`. Le modèle de langage tourne en local, servi par LM Studio ou Ollama au travers d'une interface compatible avec celle d'OpenAI {cite:p}`lmstudio`. Le code est vérifié par plus de 330 tests automatiques (pytest) et suivi avec Git. Le présent rapport est rédigé avec Sphinx et MyST {cite:p}`sphinx,myst`. Le chapitre {doc}`choix-technologiques` justifie ces choix.
 
+En plus de ces bibliothèques, le projet repose sur des outils construits spécialement pour l'agent. Chacun est un fichier Python du projet :
+
+| Outil | Fichier | Rôle |
+|---|---|---|
+| Connexion sûre | `connection.py` | Se connecte au courtier et refuse tout port ou compte qui n'est pas celui de la démonstration. |
+| Données de marché | `data.py`, `download_5m_etf.py` | Télécharge les bougies de 5 minutes et journalières, et vérifie qu'elles sont complètes et récentes. |
+| Moteur de simulation | `orb_etf.py` | Rejoue le passé bougie par bougie, sans jamais voir le futur ; contient aussi les règles de risque de la stratégie (0,5 % du capital par trade, 3 positions, arrêt d'urgence). |
+| Garde-fous des ordres | `orders.py`, `risk.py` | Vérifient chaque ordre avant son envoi : compte de démonstration, fichier d'arrêt, pas de doublon, limites de taille et de perte[^risk]. |
+| Générateur d'images | `images_bougies.py` | Dessine la séance jusqu'au signal, sans nom de titre, sans date et sans prix. |
+| Décideur IA | `decideur.py` | Prépare le contexte de chaque signal et lit la réponse du modèle. |
+| Client du modèle | `llm.py` | Envoie le prompt et le message au modèle local, et note chaque appel dans un journal. |
+| Messages et commandes | `notifier.py`, `order_notify.py` | Envoient un message Telegram à chaque ordre, avec sa raison, et reçoivent les commandes `/etat`, `/positions` et `/stop`. |
+| Robot du soir | `main.py` | Met les données à jour chaque soir et envoie le résumé. |
+| Tests automatiques | dossier `tests/` | Plus de 330 vérifications, par exemple qu'aucune image ne montre une bougie postérieure au signal. |
+
+Le chapitre {doc}`agent` montre comment ces outils s'assemblent, et le chapitre {doc}`outils` documente ceux que le modèle utilise.
+
 ## Configuration matérielle requise
 
 - Un ordinateur sous Windows avec le sous-système Linux (WSL, Ubuntu), où tourne le code.
@@ -44,5 +61,7 @@ Le chapitre {doc}`cahier-des-charges` présente le problème, la motivation et l
 [^etf]: Un fonds indiciel coté, ou ETF (*exchange-traded fund*), est un fonds qui suit un indice et s'échange en bourse comme une action. QQQ suit les 100 plus grandes entreprises non financières du Nasdaq, SPY l'indice S&P 500 et SMH un indice d'entreprises de semi-conducteurs.
 
 [^llm]: Un modèle de langage (LLM, *large language model*) est un programme d'IA entraîné sur de très grandes quantités de texte, capable de comprendre une consigne et d'y répondre par écrit. Certains modèles savent aussi lire des images.
+
+[^risk]: `risk.py` contient les règles de sécurité des premières stratégies testées sur des actions (par exemple 1 % du capital risqué par trade au plus) ; celles de la stratégie actuelle sont dans le moteur `orb_etf.py`.
 
 [^paper]: Le compte de démonstration (*paper trading*) reproduit le fonctionnement d'un vrai compte, avec de l'argent fictif.
