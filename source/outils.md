@@ -8,6 +8,7 @@ Dans beaucoup d'agents, le modèle appelle lui-même des fonctions (*function ca
 |---|---|---|---|
 | Séance du signal | Tableau (et image) de la séance jusqu'au signal | `images_bougies.py` : `signal_bars`, `normalise`, `signal_text`, `render` | `test_images_bougies.py` |
 | Indicateurs du titre | Neuf mesures de la tendance et de l'agitation du marché | `decideur.py` : `symbol_features` | `test_decideur.py` |
+| Ouverture du jour | Écart d'ouverture et volume de la 1re bougie | `decideur.py` : `opening_features` | `test_decideur.py` |
 | Positions ouvertes | Résumé des positions en cours | `orb_etf.py` (moteur) | `test_decideur.py` |
 | Mémoire des décisions | Les cinq dernières décisions et leurs raisons | `decideur.py` : `history_text` | `test_decideur.py` |
 | Appel au modèle | Envoi du prompt et du message, journal | `llm.py` : `ask`, `LocalLLM`, `FakeLLM` | `test_llm.py` |
@@ -49,6 +50,28 @@ La volatilité mesure l'ampleur habituelle des variations quotidiennes. On la ra
 où {math}`\sigma_{20}` est l'écart-type des variations quotidiennes des 20 dernières séances. Avec une volatilité de 10 %, le rendement sur une année s'écarte typiquement d'environ 10 % de sa valeur moyenne.
 
 **Garanties.** Un test « empoisonne » les données du jour du signal et des jours suivants, puis vérifie que les indicateurs ne changent pas : l'outil ne regarde jamais le futur. Avec moins de 200 séances d'historique, il répond « indisponible ».
+
+## Ouverture du jour
+
+**Rôle.** Dire au modèle si la séance du signal commence de façon agitée. Les études montrent que la cassure de la première bougie gagne surtout ces jours-là (chapitre {doc}`strategies`). Ajouté le 16 décembre 2026 (section 46 du protocole).
+
+**Entrée.** La première bougie du jour (9 h 30 à 9 h 35), les premières bougies des 14 séances précédentes et la clôture de la séance précédente.
+
+**Sortie.** Deux nombres, arrondis au centième. L'écart d'ouverture, en pourcentage :
+
+```{math}
+\text{écart d'ouverture} = \left( \frac{\text{ouverture du jour}}{\text{clôture de la veille}} - 1 \right) \times 100
+```
+
+Un écart de –0,31 signifie que le titre a ouvert 0,31 % plus bas que la veille au soir. Puis le volume relatif de la première bougie :
+
+```{math}
+\text{volume relatif} = \frac{\text{volume de la 1re bougie du jour}}{\text{moyenne de ce volume sur les 14 séances précédentes}}
+```
+
+Une valeur de 1 signifie un volume normal ; une valeur de 2, deux fois plus d'échanges que d'habitude à l'ouverture.
+
+**Garanties.** Les deux nombres sont connus dès 9 h 35, avant tout signal (les signaux naissent entre 9 h 45 et 10 h 30). Un test modifie toutes les bougies qui suivent la première bougie du jour, ainsi que les jours suivants, et vérifie que les deux nombres ne changent pas. Avec moins de 14 séances d'historique, l'outil répond « indisponible ».
 
 ## Positions ouvertes
 

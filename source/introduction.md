@@ -16,6 +16,8 @@ Le chapitre {doc}`cahier-des-charges` explique cette question, et pourquoi elle 
 
 Des robots de trading existent depuis longtemps : les plateformes grand public permettent d'automatiser des règles simples, et des études publiées décrivent des stratégies de day trading précises, comme la cassure de la première bougie de la séance {cite:p}`zarattini2023,zarattini2024`. Les modèles de langage ouvrent une possibilité nouvelle : leur confier une partie du jugement, par exemple la lecture d'un graphique ou le choix du moment.
 
+Les études plus récentes invitent pourtant à la prudence. Refaite par d'autres sur de nouvelles données, la cassure de la première bougie retrouve le gain annoncé avant frais, mais plus rien après frais {cite:p}`krueger2026` ; une autre réplique, dont les règles avaient été écrites à l'avance, a réussi en développement puis échoué sur les années mises de côté {cite:p}`marx2026`. Du côté des modèles de langage, les avantages annoncés fondent quand on les teste sur vingt ans et plus de cent titres {cite:p}`li2025finsaber`, et un modèle peut « se souvenir » de l'évolution réelle des cours qu'il a lue pendant son entraînement, ce qui fausse les tests sur le passé[^memoire] {cite:p}`li2026fincad`. Ce projet reprend ces leçons : il mesure les frais, écrit ses tests à l'avance et cache au modèle le nom du titre et la date (chapitre {doc}`strategies`).
+
 L'intérêt de ce travail ne réside pas dans la promesse de gains. Il tient à deux questions concrètes : comment construire un agent IA qui agit sur un marché sans pouvoir mettre le compte en danger, et comment mesurer honnêtement si l'IA améliore les décisions. La seconde question est difficile : en finance, il est très facile de trouver par hasard une stratégie qui aurait gagné dans le passé et qui échoue ensuite {cite:p}`bailey2017`. Une grande partie du projet consiste donc à se protéger contre cette illusion.
 
 ## Aperçu des technologies utilisées
@@ -63,5 +65,7 @@ Le chapitre {doc}`cahier-des-charges` présente le problème, la motivation et l
 [^llm]: Un modèle de langage (LLM, *large language model*) est un programme d'IA entraîné sur de très grandes quantités de texte, capable de comprendre une consigne et d'y répondre par écrit. Certains modèles savent aussi lire des images.
 
 [^risk]: `risk.py` contient les règles de sécurité des premières stratégies testées sur des actions (par exemple 1 % du capital risqué par trade au plus) ; celles de la stratégie actuelle sont dans le moteur `orb_etf.py`.
+
+[^memoire]: Les chercheurs parlent de biais d'anticipation (*look-ahead bias*) : pour « réussir » un test sur le passé, le modèle n'a pas besoin de prévoir l'avenir, il lui suffit de se souvenir de ce qui s'est passé.
 
 [^paper]: Le compte de démonstration (*paper trading*) reproduit le fonctionnement d'un vrai compte, avec de l'argent fictif.

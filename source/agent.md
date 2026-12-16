@@ -111,6 +111,16 @@ Tes 5 dernières décisions (rappel, car tu n'as pas de mémoire), de la plus r�
 Décide pour ce signal. Réponds seulement par le JSON demandé.
 ```
 
+Depuis le 16 décembre (section 46 du protocole), le message contient une partie de plus, placée après les indicateurs. Voici un exemple, tiré d'une démonstration avec le faux modèle, pour un autre signal de mars 2019 :
+
+```text
+Ouverture de la séance du signal (connue dès la fin de la 1re bougie) :
+- Écart entre la clôture de la séance précédente et l'ouverture d'aujourd'hui (%) : -0.31
+- Volume de la 1re bougie d'aujourd'hui divisé par sa moyenne sur les 14 séances précédentes (1 = normal) : 1.36
+```
+
+Le prompt système (version 2) rappelle aussi au modèle deux faits publiés, sans lui imposer de règle : la cassure de l'ouverture gagne surtout les journées agitées, et une grande partie de la hausse des actions s'est faite pendant la nuit, ce qui joue contre une vente à découvert gardée la nuit.
+
 La réponse attendue est un objet JSON[^json] sur une ligne, par exemple :
 
 ```json

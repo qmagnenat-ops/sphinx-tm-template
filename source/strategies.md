@@ -2,7 +2,7 @@
 
 ## Le protocole : se protéger du hasard
 
-Le danger principal d'un projet de trading n'est pas une erreur de programmation, mais l'illusion : à force d'essayer des variantes sur les mêmes données, on finit presque toujours par en trouver une qui aurait gagné par pur hasard {cite:p}`bailey2017`. Pour s'en protéger, le projet suit un protocole écrit dans le fichier `PROTOCOLE.md`, qui compte aujourd'hui 44 sections datées. Ses règles principales sont les suivantes.
+Le danger principal d'un projet de trading n'est pas une erreur de programmation, mais l'illusion : à force d'essayer des variantes sur les mêmes données, on finit presque toujours par en trouver une qui aurait gagné par pur hasard {cite:p}`bailey2017`. Pour s'en protéger, le projet suit un protocole écrit dans le fichier `PROTOCOLE.md`, qui compte aujourd'hui 46 sections datées. Ses règles principales sont les suivantes.
 
 1. **Tout est écrit avant le test.** La règle de la stratégie, ses paramètres, la période et les critères de réussite sont notés et datés avant le premier calcul.
 2. **Les données sont coupées en trois.** Une période de *développement* sert à construire et à corriger ; une période de *validation* ne sert qu'une seule fois, pour un seul passage ; une période de *test final* reste « scellée »[^scelle] jusqu'à la toute fin.
@@ -43,6 +43,16 @@ C'est ce test qui répondra à la problématique : l'IA améliore-t-elle, à ris
 3. **Un seul passage de validation**, de 2021 à fin 2024, sur environ 2 000 signaux.
 
 Pour être retenu, le décideur devra notamment faire mieux, d'au moins 0,15 de facteur de profit, que les deux stratégies sans IA (« toujours day trade » et « toujours swing de nuit »), et mieux que 95 tirages sur 100 d'un décideur au hasard qui prend les mêmes proportions de décisions. Ce dernier contrôle vérifie que l'IA fait mieux que la chance, et pas seulement mieux que rien.
+
+### Ce que les études publiées ont ajouté au protocole
+
+Le 16 décembre 2026, avant tout appel à un vrai modèle, la lecture d'études et de répliques indépendantes a ajouté au protocole (section 46) un contrôle, des mesures et deux informations pour le modèle. **Aucune règle de la stratégie n'a été modifiée** : nos résultats de développement étant déjà connus, changer l'objectif ou ajouter des filtres reviendrait à s'adapter au passé.
+
+- **Contrôle « sens au hasard ».** La même règle est simulée 100 fois avec un sens (achat ou vente) tiré au sort, au lieu de la couleur de la première bougie, comme le recommande une réplique de l'article d'origine {cite:p}`krueger2026`. Si la règle ne bat pas au moins 95 de ces tirages, la première bougie n'apporte rien de démontré. Le programme est prêt (`controle_hasard_orb.py`, environ deux minutes) ; son résultat sera ajouté au tableau ci-dessus.
+- **D'où vient le gain.** Chaque rapport donne maintenant le résultat médian d'un trade, la part du gain due aux dix meilleurs trades, le résultat par année et quatre cas séparés : achat ou vente, gardé la journée ou la nuit. Dans une réplique avec de vrais ordres, dix trades faisaient les deux tiers du gain {cite:p}`marx2026`. Et une grande part de la hausse des actions se fait pendant la nuit {cite:p}`lou2019` : un achat et une vente gardés la nuit ne se comportent donc pas de la même façon.
+- **Deux informations sur l'ouverture du jour** sont données au modèle : l'écart entre la clôture de la veille et l'ouverture, et le volume de la première bougie comparé à d'habitude (chapitre {doc}`outils`). La cassure paie surtout les journées agitées et les titres anormalement actifs {cite:p}`zarattini2024,marx2026`, et l'élan du début de séance est plus fort les jours volatils et de gros volume {cite:p}`gao2018`. Deviner si la journée sera agitée, c'est justement ce qu'on demande au modèle.
+- **Résultats par année** pour le décideur, car les stratégies fondées sur des modèles de langage se montrent souvent trop prudentes quand le marché monte et trop risquées quand il baisse {cite:p}`li2025finsaber`.
+- **Test en direct.** La preuve la plus forte sera un essai sur le compte de démonstration, où chaque décision est notée avant que son résultat existe : l'anonymisation réduit le risque que le modèle se souvienne du passé, sans le supprimer.
 
 [^scelle]: Une période « scellée » n'est utilisée qu'une seule fois, à la toute fin, pour mesurer la stratégie retenue. Comme personne ne l'a regardée pendant le développement, son résultat donne une idée honnête de ce que la stratégie ferait sur des données nouvelles.
 
